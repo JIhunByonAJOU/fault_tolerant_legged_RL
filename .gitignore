@@ -42,6 +42,9 @@ Thumbs.db
 
 # Large media files
 *.mp4
+!/docs/assets/comparison-learning.mp4
+!/docs/assets/comparison-stairs.mp4
+!/docs/assets/comparison-obstacles.mp4
 *.tiff
 *.avi
 *.flv
