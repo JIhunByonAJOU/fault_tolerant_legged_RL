@@ -8,24 +8,24 @@
 
 ## 비교 영상
 
-미리보기를 누르면 각 30초의 좌우 비교 영상을 볼 수 있습니다.
+각 30초 영상은 자동으로 반복 재생됩니다. GIF를 누르면 MP4로도 볼 수 있습니다.
 
 **학습 초기와 최종** · 계단 전진 · 왼쪽 앞다리 종아리 관절 토크 80% 저하
 
 <p align="center">
-  <a href="docs/assets/comparison-learning.mp4"><img src="docs/assets/comparison-learning.jpg" width="560" alt="왼쪽 Student 43500, 오른쪽 Student 77500. 학습 초기와 최종 비교 영상."></a>
+  <a href="docs/assets/comparison-learning.mp4"><img src="docs/assets/comparison-learning.gif" width="920" alt="왼쪽 Student 43500, 오른쪽 Student 77500. 학습 초기와 최종 비교 영상."></a>
 </p>
 
 **계단 주행** · Normal과 Student · 왼쪽 앞다리 종아리 관절 토크 80% 저하
 
 <p align="center">
-  <a href="docs/assets/comparison-stairs.mp4"><img src="docs/assets/comparison-stairs.jpg" width="560" alt="왼쪽 Normal 22500, 오른쪽 Student 77500. 계단 주행 비교 영상."></a>
+  <a href="docs/assets/comparison-stairs.mp4"><img src="docs/assets/comparison-stairs.gif" width="920" alt="왼쪽 Normal 22500, 오른쪽 Student 77500. 계단 주행 비교 영상."></a>
 </p>
 
 **장애물 구간 주행** · Normal과 Student · 왼쪽 뒷다리 종아리 관절 토크 80% 저하
 
 <p align="center">
-  <a href="docs/assets/comparison-obstacles.mp4"><img src="docs/assets/comparison-obstacles.jpg" width="560" alt="왼쪽 Normal 22500, 오른쪽 Student 77500. 장애물 구간 대각 주행 비교 영상."></a>
+  <a href="docs/assets/comparison-obstacles.mp4"><img src="docs/assets/comparison-obstacles.gif" width="920" alt="왼쪽 Normal 22500, 오른쪽 Student 77500. 장애물 구간 대각 주행 비교 영상."></a>
 </p>
 
 ## 한 관절의 토크를 완전히 잃었을 때
