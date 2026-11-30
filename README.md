@@ -4,7 +4,7 @@
 
 한 관절의 모터 출력이 줄어들면, 평소와 같은 제어 명령을 보내도 로봇은 균형을 잃거나 경로를 벗어날 수 있습니다. 이 프로젝트는 **고장 관절과 저하율을 입력받지 않고도** 최근 1초의 관측 이력을 이용해 보행과 명령 추종을 유지하는 정책을 학습합니다. Unitree A1을 Isaac Gym에서 비교 평가했습니다.
 
-[발표 포스터 PDF](docs/assets/ieie2026-poster-ko.pdf) · [논문 원고 PDF](docs/submission/ieie2026/private/latex/preview/proceedings.pdf) · [평가 데이터](datasets/ieie2026_fixed2112/README.md)
+[발표 포스터](#발표-포스터) · [논문 원고 PDF](docs/submission/ieie2026/private/latex/preview/proceedings.pdf) · [평가 데이터](datasets/ieie2026_fixed2112/README.md)
 
 ## 비교 영상
 
@@ -38,13 +38,44 @@
 
 전체 평가는 **26,352개 시행**으로, 전진·대각·횡이동·사인파 경로에 0–100% 토크 저하를 적용했습니다. 표는 100% 저하 조건의 집계이며, 변화량은 반올림 전 값으로 계산했습니다. 생존율은 낙상 없이 평가를 마친 비율입니다. 완주율은 경로 횡오차 0.5 m 미만으로 목표에 도달한 비율입니다.
 
-<p align="center">
-  <img src="docs/submission/ieie2026/paper_assets/paper_survival_completion.png" width="620" alt="토크 저하율에 따른 생존율과 완주율. 저하율이 커지면서 Normal과 Student의 차이가 벌어집니다.">
-</p>
+### 토크 저하율별 성능 그래프
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>완주율 ↑</strong><br>
+      <a href="docs/assets/results/completion.svg"><img src="docs/assets/results/completion.svg" width="410" alt="토크 저하율별 Normal과 Student의 완주율 곡선"></a>
+    </td>
+    <td align="center" width="50%">
+      <strong>생존율 ↑</strong><br>
+      <a href="docs/assets/results/survival.svg"><img src="docs/assets/results/survival.svg" width="410" alt="토크 저하율별 Normal과 Student의 생존율 곡선"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>종방향 속도 RMSE ↓</strong><br>
+      <a href="docs/assets/results/longitudinal-velocity-rmse.svg"><img src="docs/assets/results/longitudinal-velocity-rmse.svg" width="410" alt="토크 저하율별 종방향 속도 추종 오차, m/s"></a>
+    </td>
+    <td align="center" width="50%">
+      <strong>횡방향 속도 RMSE ↓</strong><br>
+      <a href="docs/assets/results/lateral-velocity-rmse.svg"><img src="docs/assets/results/lateral-velocity-rmse.svg" width="410" alt="토크 저하율별 횡방향 속도 추종 오차, m/s"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Yaw 각속도 RMSE ↓</strong><br>
+      <a href="docs/assets/results/yaw-rate-rmse.svg"><img src="docs/assets/results/yaw-rate-rmse.svg" width="410" alt="토크 저하율별 Yaw 각속도 추종 오차, rad/s"></a>
+    </td>
+    <td align="center" width="50%">
+      <strong>경로 횡오차 RMSE ↓</strong><br>
+      <a href="docs/assets/results/cross-track-rmse.svg"><img src="docs/assets/results/cross-track-rmse.svg" width="410" alt="토크 저하율별 목표 경로와의 횡오차, m"></a>
+    </td>
+  </tr>
+</table>
 
 낮은 토크 저하율에서는 두 정책의 추종 오차가 대체로 비슷했고, 60–100% 저하에서는 Student의 속도·회전·경로 추종 오차가 모두 작았습니다. 이 결과는 학습 조건·입력·학습량이 다른 두 고정 정책의 시뮬레이션 비교이며, 정책별 학습 시드 1개와 평가 시드 3개를 사용했습니다.
 
-[추종 오차 그래프 4종](datasets/ieie2026_fixed2112/figures/paper_tracking_rmse_2x2.png) · [관절별 낙상률](datasets/ieie2026_fixed2112/figures/paper_student_fall_rate_heatmap.png) · [평가 조건과 지표 정의](datasets/ieie2026_fixed2112/DATA_DETAILS.md)
+[관절별 낙상률](datasets/ieie2026_fixed2112/figures/paper_student_fall_rate_heatmap.png) · [평가 조건과 지표 정의](datasets/ieie2026_fixed2112/DATA_DETAILS.md)
 
 ## 고장 정보를 직접 입력하지 않는 정책
 
@@ -71,6 +102,14 @@ python -m pip install -e .
 - **코드** · [A1 환경과 정책 설정](legged_gym/envs/a1_official_wim_teacher/) · [PPO 및 교사·학생 학습](legged_gym/learning/) · [평가와 뷰어](legged_gym/scripts/)
 - **결과 재현** · [원시 평가 데이터·CSV·그림 재생성 방법](datasets/ieie2026_fixed2112/README.md) · [시뮬레이션 수집 설정](datasets/ieie2026_fixed2112/reproducibility/README.md). 원시 궤적은 Git LFS로 제공하며, 시뮬레이션 재실행에 필요한 정책 체크포인트는 별도로 준비해야 합니다.
 - **이전 실험** · [Failure Teacher와 JT71500 비교](docs/results/p5-tf43000-vs-jt71500.md). 위 포스터와 결과 표는 Normal과 JT77500 Student의 비교입니다.
+
+## 발표 포스터
+
+[2026 추계학술대회 최종 포스터 PDF](docs/assets/ieie2026-poster-ko.pdf)
+
+<p align="center">
+  <a href="docs/assets/ieie2026-poster-ko.pdf"><img src="docs/assets/ieie2026-poster-ko-preview.png" width="820" alt="안넘어지조의 2026 추계학술대회 최종 포스터"></a>
+</p>
 
 ## 기반 연구와 라이선스
 
