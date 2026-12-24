@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 from legged_gym.envs import *  # noqa: F401,F403; registers tasks
-from legged_gym.evaluation.teacher243_viewer_overlay import (
+from legged_gym.viewer.teacher243_viewer_overlay import (
     ACTUAL_PATH_COLOR,
     NORMAL_COLOR,
     TARGET_PATH_COLOR,
@@ -27,8 +27,8 @@ from legged_gym.evaluation.teacher243_viewer_overlay import (
     terrain_heights_at_xy,
     translated_follow_camera_pose,
 )
-from legged_gym.evaluation.teacher243_viewer_panel import run_panel
-from legged_gym.evaluation.robot_orbit_camera import RobotOrbitCamera
+from legged_gym.viewer.teacher243_viewer_panel import run_panel
+from legged_gym.viewer.robot_orbit_camera import RobotOrbitCamera
 from legged_gym.utils import get_args, task_registry
 
 
@@ -37,6 +37,16 @@ SUPPORTED_TASKS = (
     "a1_official_wim_teacher243_failure_fullrange",
     "a1_official_wim_jt_failure_fullrange_onset",
 )
+
+
+def configure_checkpoint_policy(train_cfg, checkpoint):
+    """Use the student encoder size stored in the checkpoint."""
+    state = torch.load(str(checkpoint), map_location="cpu")["model_state_dict"]
+    weight = state.get("student_encoder.frame_encoder.0.weight")
+    if weight is not None:
+        if train_cfg.runner.policy_class_name != "JointTeacherStudentActorCritic":
+            raise ValueError("Use the joint teacher-student task for a student checkpoint")
+        train_cfg.policy.student_embedding_dim = int(weight.shape[0])
 
 
 def parse_args():
@@ -318,6 +328,7 @@ def main():
         raise FileNotFoundError(checkpoint)
 
     env_cfg, train_cfg = task_registry.get_cfgs(args.task)
+    configure_checkpoint_policy(train_cfg, checkpoint)
     env_cfg.env.num_envs = args.num_envs
     # The training terrain is deliberately wide.  A compact viewer-only grid
     # keeps every robot large enough to read without changing training.

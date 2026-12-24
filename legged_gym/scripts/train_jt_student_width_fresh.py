@@ -16,8 +16,8 @@ from legged_gym.utils.helpers import class_to_dict, get_args
 
 
 TASK = 'a1_official_wim_jt_failure_fullrange_onset'
-TF = Path('logs/official_wim_teacher243_failure_fullrange_fromscratch/'
-          'Aug13_03-44-07_seed1-50000iter-fromscratch-fullrange/model_43000.pt')
+ROOT = Path(__file__).resolve().parents[2]
+TF = ROOT / "checkpoints" / "fault_trained_teacher_pretrain_43000.pt"
 EXPECTED_TF_SHA256 = '944a697abb30dfc8023e15544d0909acfcdaa4d8c4c0f930656847398f150635'
 
 
@@ -39,6 +39,7 @@ def module_digest(module):
 
 def main():
     parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument('--source-checkpoint', type=Path, help='Optional locally trained model_43000.pt')
     parser.add_argument('--student-width', type=int, choices=(32, 64), required=True)
     parser.add_argument('--updates', type=int, required=True)
     parser.add_argument('--initial-learning-rate', type=float, default=None,
@@ -61,10 +62,9 @@ def main():
     output = Path(args.log_dir).resolve()
     if output.exists():
         raise FileExistsError(output)
-    source = TF.resolve()
-    if digest(source) != EXPECTED_TF_SHA256:
+    source = (own.source_checkpoint or TF).resolve()
+    if own.source_checkpoint is None and digest(source) != EXPECTED_TF_SHA256:
         raise RuntimeError('TF43000 source hash changed')
-    output.mkdir(parents=True)
     _, train_cfg = task_registry.get_cfgs(TASK)
     train_cfg.policy.student_embedding_dim = own.student_width
     train_cfg.runner.max_iterations = own.updates
@@ -96,6 +96,7 @@ def main():
         'environment': class_to_dict(env_cfg),
         'training': class_to_dict(train_cfg),
     }
+    output.mkdir(parents=True, exist_ok=True)
     manifest_path = output / 'fresh_jt_manifest.json'
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True))
     wandb_run = None
