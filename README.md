@@ -30,52 +30,23 @@
 
 ## 한 관절의 토크를 완전히 잃었을 때
 
-| 지표 | Normal | Student | 변화 |
+| 지표 | 정상학습 교사 | 고장학습 교사 | 공동학습 학생 |
 | --- | ---: | ---: | ---: |
-| 생존율 ↑ | 52.08% | **89.24%** | +37.15%p |
-| 완주율 ↑ | 23.84% | **86.73%** | +62.89%p |
-| 경로 횡오차 RMSE ↓ | 0.225 m | **0.080 m** | −64.6% |
+| 생존율 ↑ | 52.08% | 92.36% | 89.27% |
+| 완주율 ↑ | 23.84% | 91.32% | 86.84% |
+| 경로 횡오차 RMSE ↓ | 0.225 m | 0.055 m | 0.077 m |
 
-전체 평가는 **26,352개 시행**으로, 전진·대각·횡이동·사인파 경로에 0–100% 토크 저하를 적용했습니다. 표는 100% 저하 조건의 집계이며, 변화량은 반올림 전 값으로 계산했습니다. 생존율은 낙상 없이 평가를 마친 비율입니다. 완주율은 경로 횡오차 0.5 m 미만으로 목표에 도달한 비율입니다.
+전진·대각·횡이동·사인파 경로에 0–100% 토크 저하를 적용했습니다. 정책마다 동일한 13,176개 조건을 사용했고, 표는 정책당 2,592개인 토크 100% 저하 조건의 결과입니다. 정상학습 교사는 기존 평가를 재집계했고, 고장학습 교사와 공동학습 학생은 같은 조건에서 다시 실행했습니다. 생존율은 낙상 없이 평가를 마친 비율이고, 완주율은 목표 지점에 도달할 때 경로 횡오차가 0.5 m 미만인 비율입니다.
 
 ### 토크 저하율별 성능 그래프
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>완주율 ↑</strong><br>
-      <a href="docs/assets/results/completion.svg"><img src="docs/assets/results/completion.svg" width="410" alt="토크 저하율별 Normal과 Student의 완주율 곡선"></a>
-    </td>
-    <td align="center" width="50%">
-      <strong>생존율 ↑</strong><br>
-      <a href="docs/assets/results/survival.svg"><img src="docs/assets/results/survival.svg" width="410" alt="토크 저하율별 Normal과 Student의 생존율 곡선"></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>종방향 속도 RMSE ↓</strong><br>
-      <a href="docs/assets/results/longitudinal-velocity-rmse.svg"><img src="docs/assets/results/longitudinal-velocity-rmse.svg" width="410" alt="토크 저하율별 종방향 속도 추종 오차, m/s"></a>
-    </td>
-    <td align="center" width="50%">
-      <strong>횡방향 속도 RMSE ↓</strong><br>
-      <a href="docs/assets/results/lateral-velocity-rmse.svg"><img src="docs/assets/results/lateral-velocity-rmse.svg" width="410" alt="토크 저하율별 횡방향 속도 추종 오차, m/s"></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Yaw 각속도 RMSE ↓</strong><br>
-      <a href="docs/assets/results/yaw-rate-rmse.svg"><img src="docs/assets/results/yaw-rate-rmse.svg" width="410" alt="토크 저하율별 Yaw 각속도 추종 오차, rad/s"></a>
-    </td>
-    <td align="center" width="50%">
-      <strong>경로 횡오차 RMSE ↓</strong><br>
-      <a href="docs/assets/results/cross-track-rmse.svg"><img src="docs/assets/results/cross-track-rmse.svg" width="410" alt="토크 저하율별 목표 경로와의 횡오차, m"></a>
-    </td>
-  </tr>
-</table>
+![정상학습 교사, 고장학습 교사, 공동학습 학생의 토크 저하율별 생존율과 완주율](docs/assets/results/survival-completion.png)
 
-낮은 토크 저하율에서는 두 정책의 추종 오차가 대체로 비슷했고, 60–100% 저하에서는 Student의 속도·회전·경로 추종 오차가 모두 작았습니다. 이 결과는 학습 조건·입력·학습량이 다른 두 고정 정책의 시뮬레이션 비교이며, 정책별 학습 시드 1개와 평가 시드 3개를 사용했습니다.
+![세 정책의 토크 저하율별 종방향 속도, 횡방향 속도, 요 각속도, 경로 횡오차 RMSE](docs/assets/results/tracking-rmse.png)
 
-[관절별 낙상률](datasets/ieie2026_fixed2112/figures/paper_student_fall_rate_heatmap.png) · [평가 조건과 지표 정의](datasets/ieie2026_fixed2112/DATA_DETAILS.md)
+60–100% 토크 저하에서 네 RMSE는 고장학습 교사, 공동학습 학생, 정상학습 교사 순으로 작았습니다. 100% 저하에서 학생은 고장 정보를 직접 입력받지 않고 정상학습 교사보다 경로 횡오차 RMSE를 65.9% 줄였습니다. 고장학습 교사와 학생은 고장 조건으로 학습한 동일한 43,000회 체크포인트에서 시작해 학습량을 맞췄습니다. 정상학습 교사는 별도 학습 계보를 사용했습니다.
+
+[기존 평가의 관절별 낙상률](datasets/ieie2026_fixed2112/figures/paper_student_fall_rate_heatmap.png) · [평가 조건과 지표 정의](datasets/ieie2026_fixed2112/DATA_DETAILS.md)
 
 ## 고장 정보를 직접 입력하지 않는 정책
 
@@ -100,8 +71,8 @@ python -m pip install -e .
 ```
 
 - **코드** · [A1 환경과 정책 설정](legged_gym/envs/a1_official_wim_teacher/) · [PPO 및 교사·학생 학습](legged_gym/learning/) · [평가와 뷰어](legged_gym/scripts/)
-- **결과 재현** · [원시 평가 데이터·CSV·그림 재생성 방법](datasets/ieie2026_fixed2112/README.md) · [시뮬레이션 수집 설정](datasets/ieie2026_fixed2112/reproducibility/README.md). 원시 궤적은 Git LFS로 제공하며, 시뮬레이션 재실행에 필요한 정책 체크포인트는 별도로 준비해야 합니다.
-- **이전 실험** · [Failure Teacher와 JT71500 비교](docs/results/p5-tf43000-vs-jt71500.md). 위 포스터와 결과 표는 Normal과 JT77500 Student의 비교입니다.
+- **결과 재현** · [원시 평가 데이터·CSV·그림 재생성 방법](datasets/ieie2026_fixed2112/README.md) · [시뮬레이션 수집 설정](datasets/ieie2026_fixed2112/reproducibility/README.md). 원시 궤적은 Git LFS로 제공하며, 정책 가중치는 [체크포인트 폴더](checkpoints/)에서 받을 수 있습니다.
+- **이전 실험** · [Failure Teacher와 JT71500 비교](docs/results/p5-tf43000-vs-jt71500.md). 아래 포스터는 정상학습 교사와 공동학습 학생의 기존 비교를 담고 있습니다.
 
 ## 발표 포스터
 
